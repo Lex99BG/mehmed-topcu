@@ -22,7 +22,7 @@ a{color:inherit}
 :focus-visible{outline:2px solid var(--red);outline-offset:3px}
 ::selection{background:var(--red);color:#fff}
 .g{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.hero{position:relative;height:100svh;min-height:620px;max-height:1060px;overflow:hidden;isolation:isolate}
+.hero{position:relative;z-index:10;height:100svh;min-height:620px;max-height:1060px;overflow:hidden;isolation:isolate}
 .par{position:absolute;inset:-24px;transform:translate3d(var(--px,0),var(--py,0),0);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 .par img,.par video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:58% 55%}
 .par img{opacity:0;transition:opacity 1.2s}
@@ -36,8 +36,12 @@ nav,.foot,#rain{transition:opacity 1s .4s,visibility 0s .4s}
 .on .skip{opacity:0;pointer-events:none;visibility:hidden;transition:opacity .4s,visibility 0s .4s}
 .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,7,8,.78) 0%,rgba(7,7,8,0) 20%),linear-gradient(90deg,rgba(7,7,8,.82) 0%,rgba(7,7,8,.35) 38%,rgba(7,7,8,0) 62%),linear-gradient(0deg,rgba(7,7,8,.85) 0%,rgba(7,7,8,0) 32%)}
 #rain{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-nav{position:absolute;inset:0 0 auto;z-index:3;padding-top:calc(env(safe-area-inset-top,0px) + 26px)}
-.navin{display:flex;align-items:center;gap:28px;padding-bottom:22px;border-bottom:1px solid var(--line)}
+/* top bar: fixed; stays while you scroll through the hero, hides when you scroll down past it, comes back on any scroll up */
+.topnav{position:fixed;top:0;left:0;right:0;z-index:20;padding-top:calc(env(safe-area-inset-top,0px) + 26px);transition:opacity 1s .4s,visibility 0s .4s,transform .45s cubic-bezier(.2,.8,.2,1),padding .35s,background-color .35s}
+.topnav.solid{padding-top:calc(env(safe-area-inset-top,0px) + 12px);background:rgba(7,7,8,.84);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.topnav.hide{transform:translateY(-100%)}
+.navin{display:flex;align-items:center;gap:28px;padding-bottom:22px;border-bottom:1px solid var(--line);transition:padding .35s}
+.topnav.solid .navin{padding-bottom:12px}
 .brand{display:flex;align-items:center;gap:16px;text-decoration:none}
 .brand b{font:700 16px/1 Unbounded,sans-serif;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
 .brand span{font-size:12.5px;line-height:1.3;color:var(--mute);max-width:13em}
@@ -60,7 +64,7 @@ nav{position:absolute;inset:0 0 auto;z-index:3;padding-top:calc(env(safe-area-in
 .burger[aria-expanded=true]::before{transform:translateY(5.5px) rotate(45deg)}
 .burger[aria-expanded=true]::after{transform:translateY(-5.5px) rotate(-45deg)}
 .menu-open{z-index:10}
-.menu-open nav{z-index:4}
+.menu-open .topnav{transform:none}
 .menu{position:fixed;inset:0;z-index:3;display:flex;flex-direction:column;padding-top:calc(env(safe-area-inset-top,0px) + 128px);padding-bottom:calc(env(safe-area-inset-bottom,0px) + 32px);background:rgba(7,7,8,.97);opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
 .menu.open{opacity:1;visibility:visible;transition:opacity .35s}
 .menu a{display:block;padding:14px 0;border-bottom:1px solid var(--line);font:700 clamp(26px,8vw,40px)/1.1 Unbounded,sans-serif;letter-spacing:-.01em;text-decoration:none}
@@ -220,7 +224,7 @@ nav{position:absolute;inset:0 0 auto;z-index:3;padding-top:calc(env(safe-area-in
 @media(max-width:900px){.shopgrid{grid-template-columns:minmax(0,1fr)}.soft::before{background:linear-gradient(0deg,rgba(7,7,8,.96) 0%,rgba(7,7,8,.86) 60%,rgba(7,7,8,.5) 100%)}.links a:not(.pill){display:none}.burger{display:block}.links{gap:10px}.head,.finalgrid{grid-template-columns:minmax(0,1fr)}.row,.row.rev{grid-template-columns:minmax(0,1fr)}.row.rev .shot{order:0}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.step:nth-child(3){border-left:0;padding-left:0}.bar p{margin-left:0}}
 @media(max-width:600px){.final .duo b{font-size:clamp(34px,11.5vw,44px)}.brand b{font-size:13px;letter-spacing:.08em}.pill{padding:9px 14px;font-size:13px}.ghost{display:none}.duo b{font-size:clamp(30px,9.4vw,42px);margin-left:18px}.brand span{display:none}.par img,.par video{object-position:60% 50%}.gain{top:calc(clamp(130px,23vh,240px) + 104px);bottom:auto}.gain strong{font-size:64px}.foot{grid-template-columns:minmax(0,1fr);gap:18px}.mouse{display:none}.tag{justify-self:start;margin:0;text-align:left}.steps{grid-template-columns:minmax(0,1fr)}.step{border-left:0;padding-left:0;border-bottom:1px solid var(--line);padding-bottom:22px}.soft::before{background:linear-gradient(180deg,#070708 0%,rgba(7,7,8,0) 18%),linear-gradient(0deg,rgba(7,7,8,.96) 0%,rgba(7,7,8,.88) 62%,rgba(7,7,8,.35) 100%)}.soft>img{object-position:70% 50%}.spec{grid-template-columns:minmax(0,1fr)}.row.band{min-height:560px}.band .shot figcaption{right:auto;left:var(--gl);bottom:auto;top:16px}}
 @media(max-width:1180px){.brand span{display:none}.links{gap:22px}}
-@media(prefers-reduced-motion:reduce){.toast{transition:none}.par img,.on .par img{transition:none}.title h1 span>i{transform:none;transition:none}.gain{opacity:1;transition:none}#rain{display:none}.mouse i::after{animation:none}.shot img,.soft>img,.final>img{transform:none!important}.meter i{transition:none}.par video,.menu,.burger::before,.burger::after{transition:none}}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}.topnav,.navin{transition:opacity 1s .4s,visibility 0s .4s}.par img,.on .par img{transition:none}.title h1 span>i{transform:none;transition:none}.gain{opacity:1;transition:none}#rain{display:none}.mouse i::after{animation:none}.shot img,.soft>img,.final>img{transform:none!important}.meter i{transition:none}.par video,.menu,.burger::before,.burger::after{transition:none}}
 @media(max-width:600px) and (max-height:700px){.gain{display:none}}
 /* clip instead of hidden: these boxes can no longer be scrolled sideways by focus or anchor jumps */
 .hero,.shot,.calc,.soft,.final{overflow:clip}
@@ -233,7 +237,7 @@ nav{position:absolute;inset:0 0 auto;z-index:3;padding-top:calc(env(safe-area-in
   <button class="skip" id="skip" type="button">Пропусни</button>
   <div class="shade"></div>
   <canvas id="rain" aria-hidden="true"></canvas>
-  <nav><div class="navin g">
+  <nav class="topnav" id="topnav" aria-label="Главно меню"><div class="navin g">
     <a class="brand" href="#hero"><b>Мехмед Топчу</b><span>Чип тунинг онлайн и в сервиза, Разград</span></a>
     <div class="links"><a href="#hero" aria-current="page">Начало</a><a class="soon" role="link" aria-disabled="true" tabindex="0" data-page="Решения">Решения<sup>скоро</sup></a><a class="soon" role="link" aria-disabled="true" tabindex="0" data-page="Калкулатор">Калкулатор<sup>скоро</sup></a><a class="soon" role="link" aria-disabled="true" tabindex="0" data-page="Въпроси">Въпроси<sup>скоро</sup></a><a class="soon" role="link" aria-disabled="true" tabindex="0" data-page="Сервиз">Сервиз<sup>скоро</sup></a><a class="pill" href="#shop">Поръчай файл</a></div>
     <button class="burger" id="burger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="menu"></button>
@@ -425,6 +429,16 @@ document.addEventListener('keydown',e=>{
   else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
 });
 matchMedia('(min-width:901px)').addEventListener('change',e=>{if(e.matches&&menuOpen())setMenu(false)});
+
+/* top bar: visible through the hero, hidden while scrolling down below it, shown again on scroll up */
+const topnav=$id('topnav');let lastY=scrollY,navQ=false;
+const navUpd=()=>{navQ=false;const y=scrollY,dy=y-lastY;topnav.classList.toggle('solid',y>8);
+  if(menuOpen()||y<=hero.offsetHeight-topnav.offsetHeight){topnav.classList.remove('hide');lastY=y;return}
+  if(Math.abs(dy)<6)return;
+  topnav.classList.toggle('hide',dy>0);lastY=y};
+addEventListener('scroll',()=>{if(!navQ){navQ=true;requestAnimationFrame(navUpd)}},{passive:true});
+topnav.addEventListener('focusin',()=>topnav.classList.remove('hide'));
+navUpd();
 
 const CARS=[{mk:'Volkswagen',md:'Golf VII 2.0 TDI',hp:[150,185],nm:[340,400]},{mk:'Volkswagen',md:'Passat B8 2.0 TDI',hp:[190,230],nm:[400,460]},{mk:'Škoda',md:'Octavia III 1.6 TDI',hp:[115,140],nm:[250,310]},{mk:'BMW',md:'320d F30',hp:[184,225],nm:[380,450]},{mk:'Audi',md:'A4 B9 2.0 TDI',hp:[190,230],nm:[400,460]},{mk:'Mercedes-Benz',md:'C 220 d W205',hp:[170,210],nm:[400,470]}];
 const mk=document.getElementById('mk'),md=document.getElementById('md');
